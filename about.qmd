@@ -1,0 +1,16 @@
+---
+title: "Sobre"
+image: profile.jpg
+about:
+  template: jolla
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/ian-hoda-bergamin-ba8373326/
+    - icon: github
+      text: Github
+      href: https://github.com/Jank52
+
+---
+
+Esse blog foi criado com o objetivo de atividade escolar, criação de blogs com algoritmos e programação usando o QUARTO.

@@ -1,0 +1,30 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "MyBloog",
+    "section": "",
+    "text": "Cotação do dólar\n\n\n\napi\n\ncode\n\npython\n\ndados\n\n\n\n\n\n\n\n\n\nNov 23, 2025\n\n\nIan Hoda\n\n\n\n\n\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nnews\n\n\n\n\n\n\n\n\n\nNov 20, 2025\n\n\nTristan O’Malley\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/post-with-code/index.html",
+    "href": "posts/post-with-code/index.html",
+    "title": "Cotação do dólar",
+    "section": "",
+    "text": "Este post mostra a cotação do dólar em um gráfico de linha.\n\nimport requests\nimport pandas as pd\nimport calendar\nfrom datetime import datetime\nimport plotly.graph_objects as go\n\ndef get_period_dates(mmyyyy: str):\n    first_date = datetime.strptime(mmyyyy, \"%m%Y\")\n    last_day = calendar.monthrange(first_date.year, first_date.month)[1]\n    last_date = first_date.replace(day=last_day)\n    ini = first_date.strftime(\"%m-%d-%Y\")\n    fim = last_date.strftime(\"%m-%d-%Y\")\n    return ini, fim\n\n\ndef get_dolar_data(mmyyyy: str):\n    ini, fim = get_period_dates(mmyyyy)\n    url = (\n        \"https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/\"\n        f\"CotacaoDolarPeriodo(dataInicial='{ini}',dataFinalCotacao='{fim}')?$format=json\"\n    )\n    response = requests.get(url)\n    if response.status_code != 200:\n        print(\"Erro na requisição:\", response.status_code, response.text)\n        return pd.DataFrame()\n\n    data = response.json()[\"value\"]\n\n    df = pd.DataFrame(data)\n    df[\"data\"] = pd.to_datetime(df[\"dataHoraCotacao\"]).dt.date\n    df = df[[\"data\", \"cotacaoCompra\", \"cotacaoVenda\"]]\n\n    return df\n\n\ndef fill_missing_days(df, mmyyyy: str):\n    first_date = datetime.strptime(mmyyyy, \"%m%Y\")\n    last_day = calendar.monthrange(first_date.year, first_date.month)[1]\n\n    all_days = pd.date_range(first_date, first_day := first_date.replace(day=last_day))\n\n    df_full = pd.DataFrame({\"data\": all_days.date})\n    df_merged = df_full.merge(df, on=\"data\", how=\"left\")\n\n    df_merged = df_merged.fillna(method=\"ffill\")\n\n    return df_merged\n\ndef plot_dolar(df, mmyyyy):\n    fig = go.Figure()\n    fig.add_trace(go.Scatter(\n        x=df[\"data\"],\n        y=df[\"cotacaoVenda\"],\n        mode=\"lines+markers\",\n        name=\"Dólar Venda\"))\n\n    fig.update_layout(\n        title=f\"Cotação do Dólar - {mmyyyy[:2]}/{mmyyyy[2:]}\",\n        xaxis_title=\"Data\",\n        yaxis_title=\"Cotação (R$)\",\n        template=\"plotly_dark\"\n    )\n\n    fig.show()\n\ndef dolar_por_periodo(mmyyyy: str):\n    df = get_dolar_data(mmyyyy)\n    df = fill_missing_days(df, mmyyyy)\n    plot_dolar(df, mmyyyy)\n\n\n# ✔️ Rodar para janeiro de 2018:\ndolar_por_periodo(\"012018\")\n\n/tmp/ipykernel_28106/1807842498.py:45: FutureWarning:\n\nDataFrame.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this blog"
+  },
+  {
+    "objectID": "posts/welcome/index.html",
+    "href": "posts/welcome/index.html",
+    "title": "Welcome To My Blog",
+    "section": "",
+    "text": "This is the first post in a Quarto blog. Welcome!\n\nSince this post doesn’t specify an explicit image, the first image in the post will be used in the listing page of posts."
+  }
+]

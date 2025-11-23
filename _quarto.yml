@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  description: "Um blog criado por Ian Hoda Bergamin, como atividade de faculdade e busca de aprendizado de construção de códigos e algoritmos"
+  site-url: https://your-website-url.example.com # you must change this appropriately for RSS feeds to work properly
+  title: "BLOGramação"
+  navbar:
+    right:
+      - about.qmd
+      - icon: github
+        href: https://github.com/Jank52
+      - icon: instagram
+        href: https://www.instagram.com/ian_hoda52/
+format:
+  html:
+    theme:
+      - ardósia
+      - quartzo
+    css: styles.css
+
+
+
